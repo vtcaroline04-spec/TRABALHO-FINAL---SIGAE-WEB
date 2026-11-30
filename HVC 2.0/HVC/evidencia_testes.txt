@@ -1,0 +1,32 @@
+test_balanceamento_e_ordem (tests.test_estruturas.TesteAVL.test_balanceamento_e_ordem) ... ok
+test_fora_de_ordem_e_remocao (tests.test_estruturas.TesteAVL.test_fora_de_ordem_e_remocao) ... ok
+test_atualizar_chave (tests.test_estruturas.TesteHeap.test_atualizar_chave) ... ok
+test_duplicado (tests.test_estruturas.TesteHeap.test_duplicado) ... ok
+test_ordem_e_remocao_arbitraria (tests.test_estruturas.TesteHeap.test_ordem_e_remocao_arbitraria) ... ok
+test_lista_mais_recente_primeiro (tests.test_estruturas.TesteListas.test_lista_mais_recente_primeiro) ... ok
+test_pilha_lifo (tests.test_estruturas.TesteListas.test_pilha_lifo) ... ok
+test_colisoes (tests.test_estruturas.TesteTabelaHash.test_colisoes) ... ok
+test_inserir_buscar_remover_e_redimensionar (tests.test_estruturas.TesteTabelaHash.test_inserir_buscar_remover_e_redimensionar) ... ok
+test_desfazer_chamada_restaura_tudo (tests.test_regras.TesteDesfazer.test_desfazer_chamada_restaura_tudo) ... ok
+test_desfazer_ignora_chamadas_ja_concluidas (tests.test_regras.TesteDesfazer.test_desfazer_ignora_chamadas_ja_concluidas) ... ok
+test_busca_por_id (tests.test_regras.TesteFila.test_busca_por_id) ... ok
+test_cancelar_aguardando_remove_das_estruturas (tests.test_regras.TesteFila.test_cancelar_aguardando_remove_das_estruturas) ... ok
+test_empate_menor_chegada_depois_menor_id (tests.test_regras.TesteFila.test_empate_menor_chegada_depois_menor_id) ... ok
+test_insercao_fora_de_ordem_cronologica (tests.test_regras.TesteFila.test_insercao_fora_de_ordem_cronologica) ... ok
+test_reclassificacao_sem_duplicar (tests.test_regras.TesteFila.test_reclassificacao_sem_duplicar) ... ok
+test_risco_prevalece_sobre_chegada (tests.test_regras.TesteFila.test_risco_prevalece_sobre_chegada) ... ok
+test_validacoes (tests.test_regras.TesteFila.test_validacoes) ... ok
+test_historico_mais_recente_primeiro (tests.test_regras.TesteHistorico.test_historico_mais_recente_primeiro) ... ok
+test_atendimento_simultaneo (tests.test_regras.TesteMedicos.test_atendimento_simultaneo) ... ok
+test_cancelar_em_atendimento_nao_conta_e_libera (tests.test_regras.TesteMedicos.test_cancelar_em_atendimento_nao_conta_e_libera) ... ok
+test_contador_so_sobe_na_conclusao (tests.test_regras.TesteMedicos.test_contador_so_sobe_na_conclusao) ... ok
+test_desempate_mais_tempo_sem_receber_depois_menor_id (tests.test_regras.TesteMedicos.test_desempate_mais_tempo_sem_receber_depois_menor_id) ... ok
+test_disponibilidade (tests.test_regras.TesteMedicos.test_disponibilidade) ... ok
+test_medico_ocupado_nao_recebe_outro (tests.test_regras.TesteMedicos.test_medico_ocupado_nao_recebe_outro) ... ok
+test_menor_numero_de_consultas_concluidas (tests.test_regras.TesteMedicos.test_menor_numero_de_consultas_concluidas) ... ok
+test_sem_medico_nao_remove_paciente_da_fila (tests.test_regras.TesteMedicos.test_sem_medico_nao_remove_paciente_da_fila) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.019s
+
+OK

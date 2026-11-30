@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> HVC · Pronto Atendimento</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');
+:root{--pri:#ff7eb3;--pri2:#f2569a;--soft:#ffe4ef;--lilac:#ece4ff;--mint:#dcf7ea;--peach:#ffe9d6;--sky:#dff0ff;--bg:#fff0f6;--card:#fff;--ink:#6b3a52;--mut:#b07c95;--bd:#ffc9de;--ok:#4fb88a;--err:#e5646f}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 'Quicksand',ui-rounded,'Nunito','Comic Sans MS',system-ui,sans-serif;font-weight:600;color:var(--ink);display:flex;min-height:100vh;
+ background-color:var(--bg);background-image:radial-gradient(#ffd3e6 2px,transparent 2.5px),radial-gradient(#ffe3ef 2px,transparent 2.5px);background-size:34px 34px;background-position:0 0,17px 17px}
+aside{width:236px;margin:16px 0 16px 16px;background:#fff;border:3px dashed var(--bd);border-radius:28px;padding:20px 14px;flex-shrink:0;position:sticky;top:16px;height:calc(100vh - 32px);box-shadow:0 8px 24px rgba(255,126,179,.18)}
+.brand{text-align:center;padding:4px 0 16px}.brand b{font-size:22px;color:var(--pri2);display:block;letter-spacing:.02em}.brand small{color:var(--mut);font-size:12px}
+.menu small{display:block;text-align:center;padding:6px 0 10px;font-size:12px;color:var(--mut)}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--ink);font:inherit;font-weight:700;padding:11px 14px;border-radius:999px;cursor:pointer;text-align:left;margin-bottom:4px;transition:.15s}
+.menu button:hover{background:var(--soft);transform:translateX(3px)}.menu button.on{background:linear-gradient(135deg,#ff9cc6,var(--pri));color:#fff;box-shadow:0 4px 10px rgba(255,126,179,.4)}
+.col{flex:1;min-width:0}
+.top{margin:16px 20px 0;background:#fff;border:3px dashed var(--bd);border-radius:999px;padding:10px 26px;display:flex;justify-content:space-between;align-items:center}
+.top b{display:block;color:var(--pri2)}.top span{color:var(--mut);font-size:13px}
+main{padding:20px 24px 40px;max-width:1200px}
+.crumb{color:var(--mut);font-size:12px}h1{margin:2px 0 2px;font-size:28px;color:var(--pri2)}h1::after{content:" ♡";font-size:.7em}.sub{color:var(--mut);margin:0 0 16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.card{background:var(--card);border:3px solid #fff;outline:2px dashed var(--bd);outline-offset:-9px;border-radius:26px;padding:22px;margin-bottom:18px;box-shadow:0 8px 22px rgba(255,126,179,.15)}
+.card h2{margin:0 0 12px;font-size:17px;color:var(--pri2)}.card h2::before{content:"🌸 ";font-size:.9em}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:18px}
+.kpi{border-radius:26px;padding:16px;display:flex;align-items:center;gap:14px;border:3px solid #fff;box-shadow:0 6px 16px rgba(255,126,179,.15)}
+.grid4 .kpi:nth-child(4n+1){background:var(--soft)}.grid4 .kpi:nth-child(4n+2){background:var(--lilac)}.grid4 .kpi:nth-child(4n+3){background:var(--mint)}.grid4 .kpi:nth-child(4n+4){background:var(--peach)}
+.kpi small{color:var(--mut);display:block;font-size:12.5px}.kpi b{font-size:30px;display:block;line-height:1.1;color:var(--ink)}
+.kpi i{order:-1;font-style:normal;font-size:24px;background:#fff;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 0 0 3px #fff,0 2px 6px rgba(255,126,179,.25)}
+.split{display:grid;grid-template-columns:1fr 330px;gap:18px}@media(max-width:950px){.split{grid-template-columns:1fr}aside{display:none}}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}th{font-size:12px;color:var(--mut);text-align:left;padding:4px 10px;font-weight:700}
+td{padding:11px 10px;background:#fff7fb;font-size:14px}td:first-child{border-radius:16px 0 0 16px}td:last-child{border-radius:0 16px 16px 0}
+input,select{font:inherit;font-weight:600;padding:9px 14px;border:2px solid var(--bd);border-radius:999px;background:#fff;color:var(--ink)}input:focus,select:focus{outline:3px solid #ffd3e6;border-color:var(--pri)}
+.btn{font:inherit;font-weight:700;padding:9px 20px;border-radius:999px;border:2px solid var(--pri);background:linear-gradient(135deg,#ff9cc6,var(--pri));color:#fff;cursor:pointer;box-shadow:0 4px 0 #f2569a55;transition:.12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.sec{background:#fff;color:var(--pri2)}.btn.sec:hover{background:var(--soft)}.btn.red{background:#fff;color:var(--err);border-color:#ffc0c6}.btn.sm{padding:4px 13px;font-size:13px;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;border:2px solid #fff}
+.r1{background:#ffd6dc;color:#c0304a}.r2{background:#ffe2c9;color:#b5600f}.r3{background:#fff4bd;color:#8a6a00}.r4{background:#d3f5e3;color:#2f8a5e}.r5{background:#d6e9ff;color:#3267b8}
+.st{color:var(--mut)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:end}label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mut);font-weight:700}
+.big{font-size:20px;font-weight:700;color:var(--ink)}.mut{color:var(--mut)}.vazio{color:var(--mut);padding:16px 4px;text-align:center}.vazio::after{content:" (˶ˆᗜˆ˵)"}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 10px;border-bottom:2px dotted var(--bd)}.item:last-child{border:0}
+.item.sel{background:var(--soft);border-radius:18px;border-color:transparent}.item small{color:var(--mut)}
+#msg{position:fixed;top:16px;right:16px;padding:12px 22px;border-radius:999px;color:#fff;display:none;z-index:30;max-width:380px;box-shadow:0 8px 20px rgba(255,126,179,.4);border:3px solid #fff}
+#ov{position:fixed;inset:0;background:rgba(255,160,200,.35);display:none;place-items:center;z-index:20;backdrop-filter:blur(3px)}
+.modal{background:#fff;border-radius:32px;padding:26px;width:min(450px,92vw);border:4px solid var(--bd);box-shadow:0 20px 50px rgba(242,86,154,.3)}
+.modal h3{margin:0 0 8px;font-size:20px;color:var(--pri2)}.modal p{color:var(--mut);margin:0 0 14px}
+.kv{background:var(--bg);border-radius:20px;padding:8px 16px;margin-bottom:18px;border:2px dashed var(--bd)}.kv div{display:flex;justify-content:space-between;padding:5px 0}.kv span{color:var(--mut)}
+.acts{display:flex;justify-content:flex-end;gap:10px}
+</style>
+</head>
+<body>
+<aside>
+ <div class="brand"><b>🎀 HVC</b><small>cuidado com carinho</small></div>
+ <div class="menu" id="menu"></div>
+</aside>
+<div class="col">
+ <div class="top"><div><b>Unidade de Pronto Atendimento</b><span>Central de cuidados e pacientes ✿</span></div>
+ <div class="row"><button class="btn sec sm" onclick="semear()">🌸 Dados de exemplo</button><button class="btn red sm" onclick="zerar()">Limpar tudo</button></div></div>
+ <main id="main"></main>
+</div>
+<div id="msg"></div><div id="ov"></div>
+<script>
+const RISCOS={1:'Emergência',2:'Muito urgente',3:'Urgente',4:'Pouco urgente',5:'Não urgente'};
+const SIT={aguardando:'Aguardando',em_atendimento:'Em atendimento',concluido:'Concluído',cancelado:'Cancelado',disponivel:'Disponível',ocupado:'Ocupado',indisponivel:'Indisponível'};
+const ABAS=[['painel','Início','🏠'],['cadastro','Chegada','🍓'],['triagem','Triagem','🌷'],['medicos','Equipe médica','🧸'],['atendimentos','Consultas','💬'],['historico','Diário','📖']];
+let aba='painel',selTriagem=null,busca='',filtro='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>'#'+String(id).padStart(4,'0');
+const tag=p=>`<span class="tag r${p.risco}">${esc(p.risco_nome)}</span>`;
+function aviso(t,ok=true){const m=$('msg');m.textContent=(ok?'♡ ':'✿ ')+t;m.style.background=ok?'var(--ok)':'var(--err)';m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>m.style.display='none',3800)}
+async function api(m,u,b){const r=await fetch('/api/'+u,{method:m,headers:{'Content-Type':'application/json'},body:m==='POST'?JSON.stringify(b||{}):undefined});const j=await r.json();if(!r.ok)throw new Error(j.erro||'Erro');return j}
+function modal({titulo,texto,linhas=[],ok='Confirmar',perigo=false}){return new Promise(res=>{const o=$('ov');
+ o.innerHTML=`<div class="modal"><h3>🎀 ${esc(titulo)}</h3><p>${esc(texto)}</p>${linhas.length?'<div class="kv">'+linhas.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')+'</div>':''}<div class="acts"><button class="btn sec" id="mn">Não, voltar</button><button class="btn ${perigo?'red':''}" id="ms">${esc(ok)}</button></div></div>`;
+ o.style.display='grid';const f=v=>{o.style.display='none';res(v)};$('mn').onclick=()=>f(false);$('ms').onclick=()=>f(true)})}
+async function acao(url,body,okmsg,conf){if(conf&&!await modal(conf))return false;
+ try{const r=await api('POST',url,conf?{...body,confirmar:true}:body);aviso(typeof okmsg==='function'?okmsg(r):okmsg);await render();return true}catch(e){aviso(e.message,false);return false}}
+
+/* ---- ações ---- */
+async function chamar(){let pr;try{pr=await api('GET','proximo')}catch(e){return aviso(e.message,false)}
+ if(!pr.paciente)return aviso('Não há pacientes aguardando',false);if(!pr.medico)return aviso('Não há médico disponível; o paciente permanece na fila',false);
+ acao('call-next',{},r=>`Chamado: ${r.paciente.nome} → ${r.medico.nome}`,{titulo:'Chamar paciente?',texto:`Deseja chamar ${pr.paciente.nome} para atendimento com ${pr.medico.nome}? A chamada retira o paciente da fila de espera e marca o médico como ocupado.`,
+ linhas:[['Paciente',num(pr.paciente.id)+' · '+pr.paciente.nome],['Prioridade',pr.paciente.risco_nome],['Médico responsável',pr.medico.nome],['Consultas concluídas',pr.medico.concluidas]],ok:'Sim, chamar'})}
+const concluir=(id,nome)=>acao(`pacientes/${id}/complete`,{},'Consulta concluída',{titulo:'Concluir consulta?',texto:'Somente agora o contador do médico será incrementado.',linhas:[['Paciente',num(id)+' · '+nome]],ok:'Concluir'});
+const cancelar=(id,nome)=>acao(`pacientes/${id}/cancel`,{},'Atendimento cancelado',{titulo:'Cancelar atendimento?',texto:'O cancelamento não conta como consulta realizada.',linhas:[['Paciente',num(id)+' · '+nome]],ok:'Cancelar atendimento',perigo:true}).then(ok=>{if(ok&&selTriagem===id){selTriagem=null;render()}});
+const desfazer=()=>acao('undo',{},r=>`Chamada de ${r.paciente.nome} desfeita`,{titulo:'Desfazer última chamada?',texto:'O paciente volta à fila na posição original e o médico é liberado, sem contar atendimento.',ok:'Desfazer'});
+const disp=(id,v)=>acao(`medicos/${id}/availability`,{disponivel:v},'Disponibilidade atualizada');
+const semear=()=>acao('seed',{},'Dados de demonstração carregados',{titulo:'Carregar demonstração?',texto:'Os dados atuais serão substituídos por 3 médicos e 6 pacientes de exemplo.',ok:'Carregar'});
+const zerar=()=>acao('reset',{},'Sistema limpo',{titulo:'Limpar tudo?',texto:'Todos os pacientes, médicos e o histórico serão apagados.',ok:'Apagar tudo',perigo:true});
+function irPara(a){aba=a;render()}
+function cadP(e){e.preventDefault();const c=$('pc').value;acao('pacientes',{nome:$('pn').value,risco:+$('pr').value,chegada:c||null},'Paciente registrado').then(ok=>{if(ok)irPara('painel')})}
+function cadM(e){e.preventDefault();acao('medicos',{nome:$('mn').value,crm:$('mc').value},'Médico cadastrado').then(ok=>{if(ok){$('mn').value=$('mc').value=''}})}
+function reclassificar(){const p=window._sel;const r=+$('nr').value;if(!p)return;
+ acao(`pacientes/${p.id}/reclassify`,{risco:r},'Paciente reclassificado',{titulo:'Confirmar reclassificação?',texto:'A posição do paciente na fila será recalculada.',linhas:[['Paciente',num(p.id)+' · '+p.nome],['De',p.risco_nome],['Para',RISCOS[r]]],ok:'Reclassificar'})}
+
+/* ---- páginas ---- */
+const head=(c,t,s,extra='')=>`<div class="head"><div><div class="crumb">${c}</div><h1>${t}</h1><p class="sub">${s}</p></div><div class="row">${extra}</div></div>`;
+const kpi=(t,v,s,i)=>`<div class="kpi"><div><small>${t}</small><b>${v}</b><small>${s}</small></div><i>${i}</i></div>`;
+const V={
+async painel(){const [pn,f,pr,md,pac]=await Promise.all([api('GET','painel'),api('GET','fila'),api('GET','proximo'),api('GET','medicos'),api('GET','pacientes')]);
+ let lista=f.chamada;
+ if(busca){if(/^\d+$/.test(busca)){try{lista=[await api('GET','pacientes/'+busca)]}catch(e){lista=[]}}else lista=lista.filter(p=>p.nome.toLowerCase().includes(busca.toLowerCase()))}
+ if(filtro)lista=lista.filter(p=>p.risco==filtro);
+ const emerg=f.chamada.filter(p=>p.risco===1).length,atend=pac.filter(p=>p.situacao==='em_atendimento');
+ return head('Início','Painel de atendimentos','Acompanhe a movimentação dos pacientes da unidade em tempo real.',`<button class="btn sec" onclick="desfazer()">Desfazer chamada</button><button class="btn" onclick="irPara('cadastro')">＋ Novo paciente</button>`)+
+ `<div class="grid4">${kpi('Aguardando atendimento',pn.pacientes.aguardando,'pacientes na fila','🍓')}${kpi('Emergência',emerg,'prioridade máxima','🚑')}${kpi('Atendimentos realizados',pn.pacientes.concluido,'consultas concluídas','💗')}${kpi('Total de cadastros',pac.length,'pacientes registrados','📒')}</div>
+ <div class="grid4">${kpi('Médicos disponíveis',pn.medicos.disponivel,'prontos para chamar','🌼')}${kpi('Médicos ocupados',pn.medicos.ocupado,'em consulta','🩺')}${kpi('Médicos indisponíveis',pn.medicos.indisponivel,'fora de escala','🌙')}${kpi('Em atendimento',pn.pacientes.em_atendimento,'simultâneos','🎀')}</div>
+ <div class="split"><div class="card"><div class="row" style="justify-content:space-between"><h2>Pacientes em espera</h2><span class="mut">${lista.length} registro(s)</span></div>
+ <div class="row" style="margin-bottom:10px"><input id="bq" placeholder="🔍 Buscar por nome ou número do paciente" value="${esc(busca)}" style="flex:1;min-width:200px" onkeydown="if(event.key==='Enter'){busca=this.value.trim();render()}">
+ <select onchange="filtro=this.value;render()"><option value="">Todas as classificações</option>${[1,2,3,4,5].map(i=>`<option value="${i}" ${filtro==i?'selected':''}>${RISCOS[i]}</option>`).join('')}</select><button class="btn sec sm" onclick="busca=$('bq').value.trim();render()">Buscar</button></div>
+ ${lista.length?`<table><tr><th>Nº atend.</th><th>Paciente</th><th>Chegada</th><th>Risco</th><th>Situação</th></tr>${lista.map(p=>`<tr><td>${num(p.id)}</td><td><b>${esc(p.nome)}</b></td><td class="mut">${p.chegada.slice(11,16)}</td><td>${tag(p)}</td><td class="st">${SIT[p.situacao]}</td></tr>`).join('')}</table>`:'<div class="vazio">Nenhum paciente encontrado.</div>'}</div>
+ <div><div class="card"><h2>Próximo atendimento</h2>${pr.paciente?`<small class="mut">PACIENTE PRIORITÁRIO</small><div class="big">${esc(pr.paciente.nome)}</div><div class="row" style="margin:6px 0 10px">${tag(pr.paciente)}<span class="mut">${num(pr.paciente.id)}</span></div>
+ <small class="mut">MÉDICO SUGERIDO (MENOR CARGA)</small><div style="margin-bottom:12px">${pr.medico?esc(pr.medico.nome)+' · '+pr.medico.concluidas+' consulta(s)':'<span style="color:var(--err)">Nenhum médico disponível</span>'}</div>
+ <button class="btn" style="width:100%" onclick="chamar()" ${pr.medico?'':'disabled'}>Chamar paciente</button>`:'<div class="vazio">Nenhum atendimento aguardando.</div>'}</div>
+ <div class="card"><h2>Em atendimento</h2>${atend.length?atend.map(p=>`<div class="item"><div><b>${esc(p.nome)}</b><br><small>Médico ${p.medico_id}</small></div><button class="btn sm" onclick="concluir(${p.id},'${esc(p.nome).replace(/'/g,'')}')">Concluir</button></div>`).join(''):'<div class="vazio">Ninguém em consulta.</div>'}</div></div></div>`},
+async cadastro(){return head('Chegada','Nova chegada','Registre a chegada e a classificação de risco inicial.')+
+ `<div class="card"><form class="f" onsubmit="cadP(event)"><label>Nome do paciente<input id="pn" required></label>
+ <label>Classificação de risco<select id="pr">${[1,2,3,4,5].map(i=>`<option value="${i}" ${i===3?'selected':''}>${i} · ${RISCOS[i]}</option>`).join('')}</select></label>
+ <label>Horário de chegada (opcional)<input id="pc" type="datetime-local"></label><button class="btn">Registrar chegada ♡</button></form>
+ <p class="mut" style="margin:12px 0 0">Deixe o horário em branco para usar o momento atual. Informar um horário permite cadastrar fora de ordem cronológica.</p></div>`},
+async triagem(){const f=await api('GET','fila');const l=f.chamada;
+ window._sel=l.find(p=>p.id===selTriagem)||null;if(!window._sel)selTriagem=null;const s=window._sel;
+ return head('Triagem','Classificação de risco','Reavalie a condição do paciente e atualize sua prioridade na fila.')+
+ `<div class="split" style="grid-template-columns:1fr 360px"><div class="card"><h2>Pacientes aguardando classificação</h2>${l.length?l.map(p=>`<div class="item ${p.id===selTriagem?'sel':''}"><div><b>${esc(p.nome)}</b><br><small>${num(p.id)} · ${p.chegada.slice(11,16)}</small></div><div class="row">${tag(p)}<button class="btn sec sm" onclick="selTriagem=${p.id};render()">Selecionar</button></div></div>`).join(''):'<div class="vazio">Fila vazia.</div>'}</div>
+ <div class="card"><h2>Reclassificar paciente</h2>${s?`<small class="mut">PACIENTE</small><div class="big" style="margin-bottom:12px">${num(s.id)} – ${esc(s.nome)}</div>
+ <label>Nova classificação de risco<select id="nr">${[1,2,3,4,5].map(i=>`<option value="${i}" ${i===s.risco?'selected':''}>${i} · ${RISCOS[i]}</option>`).join('')}</select></label>
+ <div class="acts" style="margin-top:16px"><button class="btn red" onclick="cancelar(${s.id},'${esc(s.nome).replace(/'/g,'')}')">Cancelar atendimento</button><button class="btn" onclick="reclassificar()">Reclassificar</button></div>`:'<div class="vazio">Selecione um paciente da lista.</div>'}</div></div>`},
+async medicos(){const l=await api('GET','medicos');
+ return head('Equipe','Equipe médica','Cadastro, disponibilidade e carga de consultas.')+
+ `<div class="card"><h2>Cadastrar médico</h2><form class="f" onsubmit="cadM(event)"><label>Nome<input id="mn" required></label><label>Registro profissional (fictício)<input id="mc" required></label><button class="btn">Cadastrar</button></form></div>
+ <div class="card"><h2>Equipe</h2>${l.length?`<table><tr><th>ID</th><th>Nome</th><th>Registro</th><th>Situação</th><th>Consultas concluídas</th><th>Última atribuição</th><th>Paciente</th><th></th></tr>${l.map(m=>`<tr><td>${m.id}</td><td><b>${esc(m.nome)}</b></td><td>${esc(m.crm)}</td><td><span class="tag ${m.situacao==='disponivel'?'r4':m.situacao==='ocupado'?'r3':'r1'}">${SIT[m.situacao]}</span></td><td>${m.concluidas}</td><td class="mut">${m.ultima_atribuicao??'—'}</td><td>${m.paciente_id?num(m.paciente_id):'—'}</td><td>${m.situacao==='ocupado'?'':`<button class="btn sec sm" onclick="disp(${m.id},${m.situacao==='indisponivel'})">${m.situacao==='indisponivel'?'Tornar disponível':'Tornar indisponível'}</button>`}</td></tr>`).join('')}</table>`:'<div class="vazio">Nenhum médico cadastrado.</div>'}</div>`},
+async atendimentos(){const l=(await api('GET','pacientes')).filter(p=>p.situacao==='em_atendimento');
+ return head('Consultas','Consultas em andamento','Consultas simultâneas em andamento.',`<button class="btn sec" onclick="desfazer()">Desfazer última chamada</button><button class="btn" onclick="chamar()">Chamar próximo</button>`)+
+ `<div class="card">${l.length?`<table><tr><th>Nº atend.</th><th>Paciente</th><th>Risco</th><th>Médico</th><th></th></tr>${l.map(p=>`<tr><td>${num(p.id)}</td><td><b>${esc(p.nome)}</b></td><td>${tag(p)}</td><td>${p.medico_id}</td><td class="row"><button class="btn sm" onclick="concluir(${p.id},'${esc(p.nome).replace(/'/g,'')}')">Concluir</button><button class="btn red sm" onclick="cancelar(${p.id},'${esc(p.nome).replace(/'/g,'')}')">Cancelar</button></td></tr>`).join('')}</table>`:'<div class="vazio">Nenhuma consulta em andamento.</div>'}</div>`},
+async historico(){const [pac,h]=await Promise.all([api('GET','pacientes'),api('GET','historico')]);const fim=pac.filter(p=>p.situacao==='concluido'||p.situacao==='cancelado');
+ return head('Diário','Diário de atendimentos','Consultas finalizadas e registro de todos os eventos.')+
+ `<div class="card"><h2>Consultas finalizadas</h2>${fim.length?`<table><tr><th>Nº atend.</th><th>Paciente</th><th>Risco</th><th>Situação</th><th>Médico</th></tr>${fim.map(p=>`<tr><td>${num(p.id)}</td><td>${esc(p.nome)}</td><td>${tag(p)}</td><td>${SIT[p.situacao]}</td><td>${p.medico_id??'—'}</td></tr>`).join('')}</table>`:'<div class="vazio">Ainda não há consultas finalizadas.</div>'}</div>
+ <div class="card"><h2>Registro de eventos (mais recentes primeiro)</h2>${h.length?`<table><tr><th>#</th><th>Hora</th><th>Evento</th><th>Paciente</th><th>Médico</th><th>Detalhe</th></tr>${h.map(e=>`<tr><td>${e.seq}</td><td class="mut">${e.hora}</td><td>${esc(e.evento)}</td><td>${e.paciente_id?num(e.paciente_id)+' '+esc(e.paciente):'—'}</td><td>${e.medico_id?e.medico_id+' '+esc(e.medico):'—'}</td><td class="mut">${esc(e.detalhe)}</td></tr>`).join('')}</table>`:'<div class="vazio">Sem eventos.</div>'}</div>`}
+};
+async function render(){$('menu').innerHTML='<small>✿ menu ✿</small>'+ABAS.map(([k,t,i])=>`<button class="${k===aba?'on':''}" onclick="irPara('${k}')"><span>${i}</span>${t}</button>`).join('');
+ try{$('main').innerHTML=await V[aba]()}catch(e){$('main').innerHTML=`<div class="card">${esc(e.message)}</div>`}}
+render();
+</script>
+</body>
+</html>
